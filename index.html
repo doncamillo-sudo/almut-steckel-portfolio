@@ -1,0 +1,532 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Almut Steckel — Sprachtraining Deutsch für den Beruf</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Expanded:wght@700;800&family=Archivo:wght@500;600;700;800&family=Work+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --red:#D3222A;
+    --blue:#1B4A9C;
+    --yellow:#F2B705;
+    --black:#17171A;
+    --paper:#FFFFFF;
+    --grey:#EFEFEA;
+    --line:#17171A;
+    --max:1180px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--paper);
+    color:var(--black);
+    font-family:'Work Sans',sans-serif;
+    font-size:17px;
+    line-height:1.55;
+    -webkit-font-smoothing:antialiased;
+  }
+  h1,h2,h3,.disp{
+    font-family:'Archivo Expanded','Archivo',sans-serif;
+    font-weight:800;
+    text-transform:uppercase;
+    letter-spacing:-0.01em;
+  }
+  a{color:inherit;}
+  .wrap{max-width:var(--max);margin:0 auto;padding:0 32px;}
+  :focus-visible{outline:3px solid var(--blue);outline-offset:3px;}
+
+  /* ---------- shapes (signature motif: circle / square / triangle) ---------- */
+  .shape{display:inline-block;}
+  .s-circle{border-radius:50%;background:var(--blue);}
+  .s-square{background:var(--red);}
+  .s-triangle{
+    width:0;height:0;
+    border-left:solid transparent;
+    border-right:solid transparent;
+    border-bottom:solid var(--yellow);
+    background:none !important;
+  }
+  .triad{display:flex;align-items:flex-end;gap:10px;}
+
+  /* ---------- header ---------- */
+  header{
+    position:sticky;top:0;z-index:20;
+    background:var(--paper);
+    border-bottom:3px solid var(--black);
+  }
+  header .wrap{
+    display:flex;align-items:center;justify-content:space-between;
+    height:76px;
+  }
+  .brand{
+    display:flex;align-items:center;gap:12px;
+    font-family:'Archivo Expanded',sans-serif;
+    font-weight:600;text-transform:uppercase;
+    font-size:18px;letter-spacing:0.02em;
+  }
+  .brand-mark{width:26px;height:26px;flex-shrink:0;}
+  nav a{
+    position:relative;
+    font-size:14px;font-weight:600;text-transform:uppercase;letter-spacing:0.04em;
+    text-decoration:none;margin-left:30px;
+    padding-bottom:3px;
+  }
+  nav a::after{
+    content:"";position:absolute;left:0;bottom:0;
+    width:100%;height:2px;background:var(--red);
+    transform:scaleX(0);transform-origin:right;
+    transition:transform .35s cubic-bezier(.65,0,.35,1);
+  }
+  nav a:hover::after,nav a:focus-visible::after{
+    transform:scaleX(1);transform-origin:left;
+  }
+  nav a:hover{color:var(--red);}
+  nav a{transition:color .25s ease;}
+  .btn{
+    background:var(--red);color:var(--paper);
+    padding:11px 22px;font-weight:700;text-transform:uppercase;
+    font-size:13px;letter-spacing:0.05em;
+    text-decoration:none;display:inline-block;
+    border:2px solid var(--red);
+    transition:background .15s, color .15s;
+  }
+  .btn:hover{background:var(--paper);color:var(--red);}
+  .btn.alt{background:var(--red);border-color:var(--red);color:var(--paper);}
+  .btn.alt:hover{background:var(--paper);color:var(--red);}
+
+  /* ---------- hero ---------- */
+  .hero{
+    border-bottom:3px solid var(--black);
+    position:relative;
+    overflow:hidden;
+  }
+  .hero .wrap{
+    display:grid;
+    grid-template-columns:1.35fr 1fr;
+    gap:40px;
+    padding-top:76px;padding-bottom:76px;
+    align-items:center;
+  }
+  .eyebrow{
+    font-size:13px;font-weight:700;letter-spacing:0.14em;text-transform:uppercase;
+    color:var(--blue);margin-bottom:18px;
+    display:flex;align-items:center;gap:10px;
+  }
+  .eyebrow .bar{width:34px;height:3px;background:var(--red);display:inline-block;}
+  .hero h1{
+    font-size:clamp(40px,5.4vw,68px);
+    line-height:0.98;
+    margin-bottom:24px;
+  }
+  .hero h1 .accent{color:var(--red);}
+  .hero p.lead{
+    font-size:19px;max-width:46ch;color:#3a3a3a;margin-bottom:30px;
+  }
+  .hero-ctas{display:flex;gap:16px;flex-wrap:wrap;}
+  .hero-art{
+    position:relative;
+    aspect-ratio:1/1;
+    display:flex;align-items:center;justify-content:center;
+  }
+  .hero-art svg{width:100%;height:100%;}
+
+  /* ---------- section basics ---------- */
+  section{padding:84px 0;border-bottom:3px solid var(--black);}
+  section:last-of-type{border-bottom:none;}
+  .kicker{
+    display:flex;align-items:center;gap:14px;margin-bottom:44px;
+  }
+  .kicker .num{
+    font-family:'Archivo Expanded',sans-serif;font-weight:800;font-size:15px;
+    background:var(--blue);color:var(--paper);
+    width:34px;height:34px;display:flex;align-items:center;justify-content:center;
+    flex-shrink:0;
+  }
+  .kicker h2{font-size:15px;letter-spacing:0.14em;}
+
+  /* ---------- about ---------- */
+  .about-grid{
+    display:grid;grid-template-columns:0.9fr 1.5fr;gap:60px;align-items:start;
+  }
+  .about-mark{
+    border:3px solid var(--black);
+    padding:34px 26px;
+    background:var(--grey);
+  }
+  .about-mark .triad{margin-bottom:22px;}
+  .about-mark .triad .s-circle{width:26px;height:26px;}
+  .about-mark .triad .s-square{width:26px;height:26px;}
+  .about-mark .triad .s-triangle{border-left-width:13px;border-right-width:13px;border-bottom-width:24px;}
+  .about-mark p{font-size:14px;font-weight:600;letter-spacing:0.02em;}
+  .about-mark .lang-list{
+    list-style:none;display:flex;flex-direction:column;gap:12px;
+  }
+  .about-mark .lang-list li{
+    font-size:14px;font-weight:600;letter-spacing:0.02em;
+    padding-left:16px;position:relative;
+  }
+  .about-mark .lang-list li::before{
+    content:"";position:absolute;left:0;top:6px;
+    width:7px;height:7px;background:var(--red);
+  }
+  .about-mark .stat-title{
+    font-family:'Archivo Expanded',sans-serif;font-weight:800;
+    font-size:26px;line-height:1.1;color:var(--black);margin:0 0 8px;
+    text-transform:uppercase;letter-spacing:-0.01em;
+  }
+  h3.big{font-size:26px;margin-bottom:18px;line-height:1.15;}
+  .about-grid p.text{margin-bottom:16px;font-size:16.5px;color:#2b2b2b;max-width:62ch;}
+  .fach-list{
+    display:flex;flex-wrap:wrap;gap:10px;margin-top:26px;
+  }
+  .fach-list span{
+    border:2px solid var(--black);
+    padding:7px 14px;font-size:13.5px;font-weight:600;
+    text-transform:uppercase;letter-spacing:0.02em;
+  }
+  .fach-list span:nth-child(3n+1){background:var(--yellow);}
+  .fach-list span:nth-child(3n+2){background:var(--paper);}
+  .fach-list span:nth-child(3n+3){background:var(--grey);}
+
+  /* ---------- kunden & themen ---------- */
+  .kt-box{
+    display:grid;grid-template-columns:1fr 1fr;
+    border:3px solid var(--black);
+  }
+  .kt-panel{padding:48px 44px;background:var(--paper);}
+  .kt-panel:first-child{border-right:3px solid var(--black);}
+  .kt-panel.themen{background:var(--grey);}
+  .kt-head{display:flex;align-items:center;gap:14px;margin-bottom:30px;}
+  .kt-mark{width:18px;height:18px;flex-shrink:0;}
+  .kt-mark.circle{border-radius:50%;background:var(--blue);}
+  .kt-mark.square{background:var(--red);}
+  .kt-head h3{font-size:19px;letter-spacing:0.03em;}
+  .kt-list{list-style:none;counter-reset:kt;}
+  .kt-list li{
+    counter-increment:kt;
+    display:flex;align-items:baseline;gap:18px;
+    padding:17px 0;
+    border-bottom:1px solid #d8d8d0;
+    font-size:19px;font-weight:600;
+  }
+  .kt-list li:first-child{padding-top:0;}
+  .kt-list li:last-child{border-bottom:none;}
+  .kt-list li::before{
+    content:counter(kt,decimal-leading-zero);
+    font-family:'Archivo Expanded',sans-serif;font-weight:800;
+    font-size:13px;color:var(--blue);flex-shrink:0;
+  }
+  .kt-panel.themen .kt-list li::before{color:var(--red);}
+  .clients-note{margin-top:28px;font-size:14px;color:#6b6b64;max-width:70ch;}
+
+  /* ---------- leistungen ---------- */
+  .lei-intro{
+    font-size:17px;color:#2b2b2b;max-width:none;
+    margin-bottom:44px;line-height:1.6;
+  }
+  #leistungen .kicker .num{background:var(--red);}
+  .lei-grid{
+    display:grid;grid-template-columns:repeat(4,1fr);gap:2px;
+    background:var(--black);
+    border:2px solid var(--black);
+  }
+  .lei-card{
+    background:var(--paper);
+    padding:28px 22px;
+    min-height:170px;
+    display:flex;flex-direction:column;justify-content:space-between;
+  }
+  .lei-card .idx{
+    font-family:'Archivo Expanded',sans-serif;font-weight:800;
+    font-size:13px;color:var(--red);letter-spacing:0.06em;
+  }
+  .lei-card p{font-size:15px;font-weight:600;margin-top:14px;line-height:1.3;}
+  .lei-card:nth-child(4n+1){background:var(--yellow);}
+  .lei-card:nth-child(4n+1) .idx{color:var(--black);}
+  .lei-card.wide{grid-column:span 2;background:var(--blue);color:var(--paper);}
+  .lei-card.wide .idx{color:var(--yellow);}
+
+  /* ---------- preise ---------- */
+  .preise{background:var(--grey);}
+  .price-grid{
+    display:grid;grid-template-columns:1.1fr 1fr;gap:0;
+    border:3px solid var(--black);
+  }
+  .price-main{
+    background:var(--red);color:var(--paper);
+    padding:48px 44px;
+    display:flex;flex-direction:column;justify-content:center;
+    border-right:3px solid var(--black);
+  }
+  .price-main .amount{
+    font-family:'Archivo Expanded',sans-serif;font-weight:800;
+    font-size:clamp(56px,7vw,86px);line-height:0.9;
+  }
+  .price-main .unit{font-size:16px;font-weight:600;text-transform:uppercase;letter-spacing:0.06em;margin-top:10px;}
+  .price-main .desc{margin-top:22px;font-size:15.5px;max-width:40ch;color:#ffe6e6;}
+  .price-side{
+    background:var(--paper);padding:48px 44px;
+    display:flex;flex-direction:column;justify-content:center;
+  }
+  .price-side .row{
+    display:flex;justify-content:space-between;gap:20px;
+    padding:16px 0;border-bottom:1px solid #cfcfc7;
+    font-size:14.5px;
+  }
+  .price-side .row:first-child{padding-top:0;}
+  .price-side .row:last-child{border-bottom:none;}
+  .price-side .row .l{font-weight:700;text-transform:uppercase;letter-spacing:0.03em;color:var(--blue);}
+  .price-side .row .r{text-align:right;max-width:56%;color:#2b2b2b;}
+
+  /* ---------- contact ---------- */
+  .contact{
+    background:var(--paper);color:var(--black);
+    padding-bottom:0;
+  }
+  .contact .wrap{
+    display:grid;grid-template-columns:1.2fr 1fr;gap:60px;align-items:end;padding-bottom:60px;
+  }
+  .contact h2.disp{
+    font-size:clamp(34px,4.6vw,54px);line-height:1;margin-bottom:20px;
+  }
+  .contact p.lead{font-size:17px;color:#4a4a44;max-width:44ch;margin-bottom:30px;}
+  .contact-info{font-size:15px;line-height:2;}
+  .contact-info a{text-decoration:none;border-bottom:1px solid rgba(23,23,26,.3);}
+  .contact-info a:hover{border-bottom-color:var(--red);color:var(--red);}
+  footer{
+    border-top:2px solid #e2e2da;
+    padding:22px 0;
+    font-size:12.5px;color:#8a8a82;
+    display:flex;justify-content:space-between;
+  }
+  footer .wrap{
+    display:flex;justify-content:space-between;align-items:center;width:100%;
+    gap:20px;flex-wrap:wrap;
+  }
+  .legal-links{display:flex;gap:24px;}
+  .legal-links a{
+    color:inherit;text-decoration:none;
+    border-bottom:1px solid transparent;
+    transition:color .2s ease, border-color .2s ease;
+  }
+  .legal-links a:hover{color:var(--red);border-bottom-color:var(--red);}
+
+  /* ---------- responsive ---------- */
+  @media (max-width:880px){
+    nav{display:none;}
+    .hero .wrap{grid-template-columns:1fr;padding-top:48px;padding-bottom:48px;}
+    .hero-art{max-width:240px;margin:0 auto;}
+    .about-grid{grid-template-columns:1fr;gap:34px;}
+    .kt-box{grid-template-columns:1fr;}
+    .kt-panel:first-child{border-right:none;border-bottom:3px solid var(--black);}
+    .lei-grid{grid-template-columns:repeat(2,1fr);}
+    .lei-card.wide{grid-column:span 2;}
+    .price-grid{grid-template-columns:1fr;}
+    .price-main{border-right:none;border-bottom:3px solid var(--black);}
+    .contact .wrap{grid-template-columns:1fr;padding-bottom:40px;}
+    section{padding:56px 0;}
+  }
+  @media (max-width:520px){
+    .lei-grid{grid-template-columns:1fr;}
+    .lei-card.wide{grid-column:span 1;}
+    .wrap{padding:0 20px;}
+  }
+  @media (prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto;}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <div class="brand">
+      <svg class="brand-mark" viewBox="0 0 400 400" aria-hidden="true">
+        <circle cx="150" cy="150" r="95" fill="var(--blue)"/>
+        <rect x="205" y="205" width="150" height="150" fill="var(--red)"/>
+        <polygon points="90,395 260,395 175,255" fill="var(--yellow)"/>
+      </svg>
+      Almut Steckel
+    </div>
+    <nav aria-label="Hauptnavigation">
+      <a href="#profil">Profil</a>
+      <a href="#kunden">Kunden</a>
+      <a href="#leistungen">Leistungen</a>
+      <a href="#preise">Preise</a>
+      <a href="#kontakt">Kontakt</a>
+    </nav>
+    <a class="btn" href="#kontakt">Anfragen</a>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="wrap">
+    <div>
+      <div class="eyebrow"><span class="bar" aria-hidden="true"></span>Sprachtraining Deutsch</div>
+      <h1>Deutsch für<br>den Beruf<span class="accent">.</span></h1>
+      <p class="lead">Firmeninterne Deutschkurse für Anfänger und Fortgeschrittene — zugeschnitten auf Branche, Team und Arbeitsalltag. Online oder vor Ort, mit über 25 Jahren Erfahrung in Übersetzung und Sprachvermittlung.</p>
+      <div class="hero-ctas">
+        <a class="btn alt" href="#kontakt">Preise ansehen</a>
+        <a class="btn" href="#kontakt" style="background:transparent;color:var(--red);">Termin anfragen</a>
+      </div>
+    </div>
+    <div class="hero-art" aria-hidden="true">
+      <svg viewBox="0 0 400 400">
+        <circle cx="150" cy="150" r="95" fill="var(--blue)"/>
+        <rect x="205" y="205" width="150" height="150" fill="var(--red)"/>
+        <polygon points="90,395 260,395 175,255" fill="var(--yellow)"/>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<section id="profil">
+  <div class="wrap">
+    <div class="kicker">
+      <span class="num">01</span>
+      <h2>Profil</h2>
+    </div>
+    <div class="about-grid">
+      <div class="about-mark">
+        <h3 class="stat-title">Sprachen</h3>
+        <ul class="lang-list">
+          <li>Sprachtraining, Korrektorat und Texterstellung auf Deutsch</li>
+          <li>Übersetzungen aus dem Englischen, Französischen, Portugiesischen und Spanischen ins Deutsche</li>
+        </ul>
+      </div>
+      <div>
+        <h3 class="big">Übersetzerin, Dozentin, Sprachtrainerin</h3>
+        <p class="text">Nach dem Studium der Übersetzungswissenschaft in Heidelberg (Französisch und Portugiesisch) sowie einem Erasmus-Aufenthalt in Coimbra führte mein Weg über die Leitung des Sprachendienstes eines Baumaschinenherstellers in die freiberufliche Übersetzung — seit 1998 für Industriekunden, vor allem aus dem Maschinenbau.</p>
+        <p class="text">Seit 2020 unterrichte ich im Auftrag der Antipolis GmbH Bielefeld unternehmensspezifisches Deutsch als Fremdsprache, Online- und Präsenzunterricht auf allen Niveaustufen von A2 bis C2. Dazu kommen Jahre als Lehrkraft für Deutsch als Zweitsprache für Grundschulkinder an der Grundschule Emmelshausen, ehrenamtlicher Deutschunterricht im Rahmen der Flüchtlingshilfe sowie 2023/2024 ein KI-Training für DeepL SE.</p>
+        <p class="text">Als gerichtlich ermächtigte Übersetzerin für Französisch und Portugiesisch verbinde ich sprachliche Präzision mit einem geschulten Blick für Fachterminologie.</p>
+        <div class="fach-list" aria-label="Fachgebiete">
+          <span>Baumaschinen</span>
+          <span>Recht &amp; Verwaltung</span>
+          <span>Wirtschaft</span>
+          <span>Handel</span>
+          <span>Finanzen</span>
+          <span>Bauwirtschaft</span>
+          <span>Bautechnik</span>
+          <span>Architektur</span>
+          <span>Politik</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="kunden" class="clients">
+  <div class="wrap">
+    <div class="kicker">
+      <span class="num">02</span>
+      <h2>Kunden &amp; Themen</h2>
+    </div>
+    <div class="kt-box">
+      <div class="kt-panel">
+        <div class="kt-head">
+          <span class="kt-mark circle" aria-hidden="true"></span>
+          <h3>Kunden</h3>
+        </div>
+        <ul class="kt-list">
+          <li>Antipolis GmbH</li>
+          <li>Goldbeck GmbH</li>
+          <li>ARI-Armaturen</li>
+          <li>Arvato Systems</li>
+        </ul>
+      </div>
+      <div class="kt-panel themen">
+        <div class="kt-head">
+          <span class="kt-mark square" aria-hidden="true"></span>
+          <h3>Themen</h3>
+        </div>
+        <ul class="kt-list">
+          <li>Montagetechnik</li>
+          <li>Baustellenabläufe</li>
+          <li>Arbeitssicherheit</li>
+          <li>Architektur</li>
+          <li>Bauwesen</li>
+          <li>Projektmanagement</li>
+          <li>IT</li>
+          <li>KI</li>
+        </ul>
+      </div>
+    </div>
+    <p class="clients-note">Ausgewählte Kunden und Themenschwerpunkte aus dem unternehmensspezifischen Deutschunterricht.</p>
+  </div>
+</section>
+
+<section id="leistungen">
+  <div class="wrap">
+    <div class="kicker">
+      <span class="num">03</span>
+      <h2>Leistungen</h2>
+    </div>
+    <p class="lei-intro">Auf Ihren Bedarf zugeschnitten biete ich Ihnen und Ihren Mitarbeiterinnen und Mitarbeitern ein fundiertes und motivierendes Sprachtraining an; dabei haben Ihre Wünsche an Inhalt und Form des Unterrichts stets Vorrang. Vielleicht ist hier schon ein Thema für Sie dabei? Andernfalls melden Sie sich gerne mit Ihren spezifischen Ideen und Bedürfnissen.</p>
+    <div class="lei-grid">
+      <div class="lei-card"><div class="idx">01</div><p>Wortschatz und Arbeitsabläufe aus der jeweiligen Branche</p></div>
+      <div class="lei-card"><div class="idx">02</div><p>Kommunikation mit Kunden und Lieferanten</p></div>
+      <div class="lei-card"><div class="idx">03</div><p>Meetings und Präsentationen</p></div>
+      <div class="lei-card"><div class="idx">04</div><p>E-Mails und Geschäftskorrespondenz</p></div>
+      <div class="lei-card"><div class="idx">05</div><p>Interkulturelles Training</p></div>
+      <div class="lei-card"><div class="idx">06</div><p>Rollenspiele anhand echter Arbeitssituationen</p></div>
+      <div class="lei-card wide"><div class="idx">07</div><p>Individuelle Bedarfsanalyse und ein darauf abgestimmtes Unterrichtskonzept</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="preise" class="preise">
+  <div class="wrap">
+    <div class="kicker">
+      <span class="num">04</span>
+      <h2>Preise</h2>
+    </div>
+    <div class="price-grid">
+      <div class="price-main">
+        <div class="amount">60&nbsp;€</div>
+        <div class="unit">pro 45 Minuten</div>
+        <div class="desc">Sprachtraining Deutsch für Anfänger und Fortgeschrittene. Online- oder Präsenztraining für 1 bis 5 Teilnehmer.</div>
+      </div>
+      <div class="price-side">
+        <div class="row"><span class="l">Format</span><span class="r">Online oder vor Ort, Gruppen bis 5 Personen</span></div>
+        <div class="row"><span class="l">Niveau</span><span class="r">A2 bis C2</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="kontakt" class="contact">
+  <div class="wrap">
+    <div>
+      <h2 class="disp">Interesse an<br>einem Kurs?</h2>
+      <p class="lead">Ich melde mich für ein kurzes Erstgespräch — Branche, Team und Niveau bestimmen den Zuschnitt des Kurses.</p>
+      <a class="btn alt" href="mailto:almutsteckel@icloud.com">E-Mail schreiben</a>
+    </div>
+    <div class="contact-info">
+      Almut Steckel<br>
+      Henchenstr. 13<br>
+      D-56281 Emmelshausen<br>
+      Tel. <a href="tel:+4915111654754">+49 (0) 151 11654754</a><br>
+      <a href="mailto:almutsteckel@icloud.com">almutsteckel@icloud.com</a>
+    </div>
+  </div>
+  <footer>
+    <div class="wrap">
+      <span>© 2026 Almut Steckel</span>
+      <nav class="legal-links" aria-label="Rechtliches">
+        <a href="impressum.html">Impressum</a>
+        <a href="datenschutz.html">Datenschutz</a>
+      </nav>
+      <span class="triad" aria-hidden="true">
+        <span class="shape s-circle" style="width:10px;height:10px;"></span>
+        <span class="shape s-square" style="width:10px;height:10px;"></span>
+        <span class="shape s-triangle" style="border-left-width:5px;border-right-width:5px;border-bottom-width:9px;border-bottom-color:var(--black);"></span>
+      </span>
+    </div>
+  </footer>
+</section>
+
+</body>
+</html>
