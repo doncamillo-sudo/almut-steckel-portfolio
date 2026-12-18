@@ -4,6 +4,9 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Almut Steckel — Sprachtraining Deutsch für den Beruf</title>
+<link rel="alternate" hreflang="de" href="https://almutsteckel.de/">
+<link rel="alternate" hreflang="en" href="https://almutsteckel.de/en/">
+<link rel="alternate" hreflang="x-default" href="https://almutsteckel.de/">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo+Expanded:wght@700;800&family=Archivo:wght@500;600;700;800&family=Work+Sans:wght@400;500;600&display=swap" rel="stylesheet">
@@ -96,6 +99,17 @@
   .btn:hover{background:var(--paper);color:var(--red);}
   .btn.alt{background:var(--red);border-color:var(--red);color:var(--paper);}
   .btn.alt:hover{background:var(--paper);color:var(--red);}
+
+  /* ---------- language switch ---------- */
+  .header-actions{display:flex;align-items:center;gap:18px;}
+  .lang-switch{display:flex;border:2px solid var(--black);}
+  .lang-switch a{
+    font-size:12px;font-weight:700;letter-spacing:0.06em;line-height:1;
+    text-decoration:none;padding:7px 9px;
+    transition:background .15s, color .15s;
+  }
+  .lang-switch a[aria-current="page"]{background:var(--black);color:var(--paper);}
+  .lang-switch a:not([aria-current="page"]):hover{background:var(--yellow);}
 
   /* ---------- hero ---------- */
   .hero{
@@ -333,6 +347,14 @@
     .lei-grid{grid-template-columns:1fr;}
     .lei-card.wide{grid-column:span 1;}
     .wrap{padding:0 20px;}
+    .brand{font-size:14px;gap:9px;letter-spacing:0.01em;white-space:nowrap;}
+    .brand-mark{width:22px;height:22px;}
+    .header-actions{gap:10px;}
+    .lang-switch a{padding:7px 7px;}
+    header .btn{padding:9px 11px;font-size:12px;}
+  }
+  @media (max-width:360px){
+    header .btn{display:none;}
   }
   @media (prefers-reduced-motion:reduce){
     html{scroll-behavior:auto;}
@@ -358,7 +380,13 @@
       <a href="#preise">Preise</a>
       <a href="#kontakt">Kontakt</a>
     </nav>
-    <a class="btn" href="#kontakt">Anfragen</a>
+    <div class="header-actions">
+      <div class="lang-switch" role="group" aria-label="Sprache wählen">
+        <a href="./" hreflang="de" lang="de" aria-current="page">DE</a>
+        <a href="en/" hreflang="en" lang="en" title="English version">EN</a>
+      </div>
+      <a class="btn" href="#kontakt">Anfragen</a>
+    </div>
   </div>
 </header>
 
